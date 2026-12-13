@@ -15,8 +15,8 @@ A React task manager that stores everything in the browser. No server or account
 
 ## Screenshots
 
-| Desktop | Mobile (360px) |
-|---|---|
+| Desktop                                  | Mobile (360px)                         |
+| ---------------------------------------- | -------------------------------------- |
 | ![Desktop view](screenshots/desktop.png) | ![Mobile view](screenshots/mobile.png) |
 
 ## Setup
@@ -28,12 +28,12 @@ npm install
 npm run dev
 ```
 
-| Command | What it does |
-|---|---|
-| `npm test` | Run the tests once |
-| `npm run lint` | ESLint and Prettier check |
-| `npm run build` | Production build into `dist/` |
-| `npm run preview` | Serve the production build |
+| Command           | What it does                  |
+| ----------------- | ----------------------------- |
+| `npm test`        | Run the tests once            |
+| `npm run lint`    | ESLint and Prettier check     |
+| `npm run build`   | Production build into `dist/` |
+| `npm run preview` | Serve the production build    |
 
 ## Structure
 
