@@ -1,0 +1,34 @@
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.field {
+  flex: 1 1 14rem;
+}
+
+.field input {
+  width: 100%;
+}
+
+.form button {
+  flex: 1 0 auto;
+}
+
+.submit {
+  background: var(--color-accent-strong);
+  border-color: var(--color-accent-strong);
+  color: var(--color-surface);
+}
+
+.submit:hover {
+  background: var(--color-accent-strong);
+  filter: brightness(1.1);
+}
+
+@media (min-width: 40rem) {
+  .form button {
+    flex-grow: 0;
+  }
+}

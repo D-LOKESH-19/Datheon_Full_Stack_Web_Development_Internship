@@ -1,0 +1,52 @@
+.background {
+  min-height: 100vh;
+  background: var(--sky-default);
+}
+
+.background[data-theme='sunny'] {
+  background: var(--sky-sunny);
+}
+
+.background[data-theme='rain'] {
+  background: var(--sky-rain);
+}
+
+.background[data-theme='overcast'] {
+  background: var(--sky-overcast);
+}
+
+.background[data-theme='night'] {
+  background: var(--sky-night);
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: 45rem;
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-2);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header h1 {
+  font-size: var(--text-xl);
+}
+
+.footer {
+  align-self: center;
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  font-size: var(--text-sm);
+}
+
+/* The only text that sits directly on the dark night sky. */
+.background[data-theme='night'] .header h1 {
+  color: var(--color-surface);
+}

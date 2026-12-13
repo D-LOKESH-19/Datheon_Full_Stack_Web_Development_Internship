@@ -1,0 +1,15 @@
+.list {
+  display: flex;
+  gap: var(--space-1);
+  margin: 0;
+  padding: var(--space-1) 0;
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x proximity;
+}
+
+.empty {
+  padding: var(--space-2);
+  background: var(--color-surface);
+  border-radius: var(--radius);
+}

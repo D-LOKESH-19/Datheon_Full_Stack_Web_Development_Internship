@@ -1,0 +1,10 @@
+.toggle {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.toggle button[aria-pressed='true'] {
+  background: var(--color-accent-strong);
+  border-color: var(--color-accent-strong);
+  color: var(--color-surface);
+}
