@@ -4,7 +4,7 @@ Three React apps built by **D Lokesh** (Application ID DT-2026-8PLT9).
 
 | Task | App | Folder | Status | Live demo |
 |---|---|---|---|---|
-| 2 | Task Manager | `task2-task-manager/` | Planned | - |
+| 2 | Task Manager | `task2-task-manager/` | Built, not deployed | - |
 | 3 | Weather App | `task3-weather-app/` | Planned | - |
 | 4 | E-Commerce Store | `task4-ecommerce-store/` | Planned | - |
 
