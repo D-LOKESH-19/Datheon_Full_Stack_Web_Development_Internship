@@ -25,7 +25,7 @@ function write(key, value) {
   }
 }
 
-export function loadTasks() {
+export function loadFromLocalStorage() {
   let raw;
   try {
     raw = read(STORAGE_KEY);
@@ -50,6 +50,6 @@ export function loadTasks() {
   return { tasks, problem: damaged ? 'corrupted' : null };
 }
 
-export function saveTasks(tasks) {
+export function saveToLocalStorage(tasks) {
   return write(STORAGE_KEY, JSON.stringify(tasks));
 }

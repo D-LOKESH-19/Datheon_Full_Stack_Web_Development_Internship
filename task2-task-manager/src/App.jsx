@@ -5,6 +5,7 @@ import SearchBar from './components/SearchBar.jsx';
 import TaskForm from './components/TaskForm.jsx';
 import TaskList from './components/TaskList.jsx';
 import UndoToast from './components/UndoToast.jsx';
+import { useLingering } from './hooks/useLingering.js';
 import { useTasks } from './hooks/useTasks.js';
 import { useToday } from './hooks/useToday.js';
 import { useUndoDelete } from './hooks/useUndoDelete.js';
@@ -19,6 +20,7 @@ export default function App() {
   const { tasks, warning, addTask, editTask, deleteTask, restore, reorder } = useTasks();
   const { deleted, remember, clear } = useUndoDelete();
   const today = useToday();
+  const lingering = useLingering();
   const [filter, setFilter] = useState('All');
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState('focus');
@@ -26,7 +28,13 @@ export default function App() {
   const main = useRef(null);
   const hadToast = useRef(false);
 
-  const visible = sortTasks(filterTasks(tasks, filter, query), sort, today);
+  // Lingering tasks are filtered and sorted as if still open.
+  const placed = tasks.map((task) =>
+    lingering.ids.includes(task.id) ? { ...task, completed: false } : task,
+  );
+  const visible = sortTasks(filterTasks(placed, filter, query), sort, today).map(
+    ({ id }) => tasks.find((task) => task.id === id),
+  );
 
   // When the toast disappears, don't leave keyboard focus stranded on the page body.
   useEffect(() => {
@@ -35,6 +43,16 @@ export default function App() {
     }
     hadToast.current = Boolean(deleted);
   }, [deleted]);
+
+  function handleEdit(id, changes) {
+    if (changes.completed) lingering.linger(id);
+    editTask(id, changes);
+  }
+
+  function handleFilterChange(next) {
+    lingering.clear();
+    setFilter(next);
+  }
 
   function handleDelete(task) {
     deleteTask(task.id);
@@ -63,7 +81,7 @@ export default function App() {
       )}
 
       <TaskForm onAdd={addTask} titleRef={titleRef} />
-      <FilterTabs value={filter} onChange={setFilter} />
+      <FilterTabs value={filter} onChange={handleFilterChange} />
       <SearchBar
         query={query}
         onQueryChange={setQuery}
@@ -77,7 +95,7 @@ export default function App() {
           today={today}
           canReorder={sort === 'manual'}
           onReorder={reorder}
-          onEdit={editTask}
+          onEdit={handleEdit}
           onDelete={handleDelete}
         />
       ) : (

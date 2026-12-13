@@ -13,6 +13,17 @@
   cursor: grab;
 }
 
+.completing {
+  animation: complete var(--motion);
+}
+
+@keyframes complete {
+  50% {
+    background: var(--color-accent-soft);
+    transform: scale(1.02);
+  }
+}
+
 .checkbox {
   width: 1.25rem;
   height: 1.25rem;
@@ -38,6 +49,11 @@
 .title,
 .done {
   overflow-wrap: anywhere;
+}
+
+.title,
+.done {
+  transition: color var(--motion);
 }
 
 .done {

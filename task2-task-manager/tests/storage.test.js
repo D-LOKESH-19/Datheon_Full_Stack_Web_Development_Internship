@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   BACKUP_KEY,
-  loadTasks,
-  saveTasks,
+  loadFromLocalStorage,
+  saveToLocalStorage,
   STORAGE_KEY,
 } from '../src/services/storage.js';
 
@@ -12,21 +12,21 @@ afterEach(() => vi.restoreAllMocks());
 
 describe('storage', () => {
   it('saves and loads tasks', () => {
-    expect(saveTasks([valid])).toBe(true);
-    const { tasks, problem } = loadTasks();
+    expect(saveToLocalStorage([valid])).toBe(true);
+    const { tasks, problem } = loadFromLocalStorage();
     expect(tasks[0].title).toBe('Keep me');
     expect(problem).toBeNull();
   });
 
   it.each(['{not json', '{"a":1}', 'null'])('survives corrupted data: %s', (raw) => {
     window.localStorage.setItem(STORAGE_KEY, raw);
-    expect(loadTasks()).toEqual({ tasks: [], problem: 'corrupted' });
+    expect(loadFromLocalStorage()).toEqual({ tasks: [], problem: 'corrupted' });
     expect(window.localStorage.getItem(BACKUP_KEY)).toBe(raw);
   });
 
   it('keeps the good records and backs up the original', () => {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify([valid, 42]));
-    const { tasks, problem } = loadTasks();
+    const { tasks, problem } = loadFromLocalStorage();
     expect(tasks).toHaveLength(1);
     expect(problem).toBe('corrupted');
     expect(window.localStorage.getItem(BACKUP_KEY)).not.toBeNull();
@@ -36,13 +36,13 @@ describe('storage', () => {
     vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
       throw new Error('SecurityError');
     });
-    expect(loadTasks()).toEqual({ tasks: [], problem: 'blocked' });
+    expect(loadFromLocalStorage()).toEqual({ tasks: [], problem: 'blocked' });
   });
 
   it('returns false when storage is full', () => {
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
       throw new Error('QuotaExceededError');
     });
-    expect(saveTasks([valid])).toBe(false);
+    expect(saveToLocalStorage([valid])).toBe(false);
   });
 });

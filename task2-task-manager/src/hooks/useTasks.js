@@ -1,5 +1,9 @@
 import { useEffect, useState } from 'react';
-import { loadTasks, saveTasks, STORAGE_MESSAGES } from '../services/storage.js';
+import {
+  loadFromLocalStorage,
+  saveToLocalStorage,
+  STORAGE_MESSAGES,
+} from '../services/storage.js';
 import {
   createTask,
   moveTask,
@@ -9,13 +13,13 @@ import {
 } from '../utils/tasks.js';
 
 export function useTasks() {
-  const [initial] = useState(loadTasks);
+  const [initial] = useState(loadFromLocalStorage);
   const [tasks, setTasks] = useState(initial.tasks);
   const [saveFailed, setSaveFailed] = useState(false);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- reports the result of writing to storage
-    setSaveFailed(!saveTasks(tasks));
+    setSaveFailed(!saveToLocalStorage(tasks));
   }, [tasks]);
 
   const loadWarning = initial.problem ? STORAGE_MESSAGES[initial.problem] : '';

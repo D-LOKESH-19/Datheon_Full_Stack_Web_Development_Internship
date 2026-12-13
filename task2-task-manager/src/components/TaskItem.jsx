@@ -42,7 +42,10 @@ export default function TaskItem({ task, today, move, onEdit, onDelete }) {
   };
 
   return (
-    <li className={styles.item} {...dragProps}>
+    <li
+      className={`${styles.item} ${justCompleted ? styles.completing : ''}`}
+      {...dragProps}
+    >
       <input
         type="checkbox"
         className={`${styles.checkbox} ${justCompleted ? styles.pop : ''}`}

@@ -69,6 +69,22 @@ describe('App', () => {
     expect(screen.getByText('No tasks match “zzz”.')).toBeInTheDocument();
   });
 
+  it('saves a completion at once but keeps the row briefly under Active', () => {
+    window.localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify([{ id: '1', title: 'Ship' }]),
+    );
+    vi.useFakeTimers();
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Active' }));
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Mark "Ship" complete' }));
+
+    expect(window.localStorage.getItem(STORAGE_KEY)).toContain('"completed":true');
+    expect(screen.getByRole('checkbox')).toBeChecked();
+    act(() => vi.advanceTimersByTime(400));
+    expect(rows()).toHaveLength(0);
+  });
+
   it('marks a past due date as overdue', async () => {
     const { user } = setup();
     fireEvent.change(screen.getByLabelText('Due date'), {
