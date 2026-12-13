@@ -1,0 +1,30 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.bar {
+  appearance: none;
+  width: 100%;
+  height: var(--space-1);
+  border: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--color-border);
+}
+
+.bar::-webkit-progress-bar {
+  background: var(--color-border);
+}
+
+.bar::-webkit-progress-value {
+  background: var(--color-accent);
+  transition: width var(--motion);
+}
+
+.bar::-moz-progress-bar {
+  background: var(--color-accent);
+}

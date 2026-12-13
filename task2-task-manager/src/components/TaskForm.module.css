@@ -1,0 +1,52 @@
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.title,
+.field {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.title {
+  flex: 1 1 100%;
+}
+
+.field {
+  flex: 1 1 8rem;
+}
+
+.title input,
+.field input,
+.field select {
+  width: 100%;
+  font-size: var(--text-md);
+  color: var(--color-text);
+}
+
+.add {
+  flex: 1 1 6rem;
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-surface);
+}
+
+.add:hover {
+  background: var(--color-accent);
+  filter: brightness(1.1);
+}
+
+.error {
+  flex: 1 1 100%;
+  color: var(--color-danger);
+  font-size: var(--text-sm);
+}
